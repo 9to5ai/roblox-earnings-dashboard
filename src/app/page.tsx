@@ -1,65 +1,108 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { HeaderPanel } from '@/components/sections/HeaderPanel';
+import { EarningsSetupScoreCard } from '@/components/sections/EarningsSetupScoreCard';
+import { KeyMetricsTable } from '@/components/sections/KeyMetricsTable';
+import { EarningsPreviewChecklist } from '@/components/sections/EarningsPreviewChecklist';
+import { ScenarioEngine } from '@/components/sections/ScenarioEngine';
+import { CatalystTimeline } from '@/components/sections/CatalystTimeline';
+import { RedFlagRadar } from '@/components/sections/RedFlagRadar';
+import { InsiderSalesMonitor } from '@/components/sections/InsiderSalesMonitor';
+import { ChartsSection } from '@/components/sections/ChartsSection';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { companyProfile, earningsCallNotes, sourceLinks } from '@/data/mockData';
+
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#0a0a0f]">
+      {/* Background gradient */}
+      <div className="fixed inset-0 bg-gradient-to-br from-indigo-950/20 via-transparent to-slate-950/50 pointer-events-none" />
+
+      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        {/* ── Header ─────────────────────────────────────────── */}
+        <HeaderPanel />
+
+        {/* ── Section 1: Earnings Setup Score ────────────────── */}
+        <EarningsSetupScoreCard />
+
+        {/* ── Section 2: Charts ──────────────────────────────── */}
+        <div>
+          <h2 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+            📈 Trends
+            <span className="text-xs font-normal text-slate-500">Quarterly data · Mock initial data — replace via data layer</span>
+          </h2>
+          <ChartsSection />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* ── Section 3: Key Metrics Table ───────────────────── */}
+        <KeyMetricsTable />
+
+        {/* ── Section 4: Scenario Engine ─────────────────────── */}
+        <ScenarioEngine />
+
+        {/* ── Section 5: Earnings Preview Checklist ─────────── */}
+        <EarningsPreviewChecklist />
+
+        {/* ── Section 6: Catalyst Timeline ───────────────────── */}
+        <CatalystTimeline />
+
+        {/* ── Section 7: Red Flag Radar ─────────────────────── */}
+        <RedFlagRadar />
+
+        {/* ── Section 8: Insider Sales Monitor ────────────────── */}
+        <InsiderSalesMonitor />
+
+        {/* ── Section 9: Earnings Call Notes ──────────────────── */}
+        <Card>
+          <CardHeader>
+            <CardTitle>📝 Earnings Call Notes</CardTitle>
+            <p className="text-sm text-slate-400 mt-1">Key takeaways from previous earnings calls — add new notes after each call</p>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {Object.entries(earningsCallNotes).map(([quarter, note]) => (
+                <div key={quarter} className="rounded-lg border border-slate-800 bg-slate-900/40 p-4">
+                  <div className="text-xs font-mono text-slate-500 mb-2">{quarter.toUpperCase().replace('-', ' ')}</div>
+                  <p className="text-sm text-slate-300 leading-relaxed">{note}</p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* ── Section 10: Sources ────────────────────────────── */}
+        <Card>
+          <CardHeader>
+            <CardTitle>🔗 Data Sources</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-3">
+              {sourceLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+                >
+                  <span>{link.name}</span>
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* ── Footer ─────────────────────────────────────────── */}
+        <div className="text-center py-4 text-xs text-slate-600">
+          <p>RBLX Earnings Dashboard · Last data refresh: {companyProfile.lastUpdated}</p>
+          <p className="mt-1">This dashboard is for informational purposes only. Not financial advice.</p>
         </div>
-      </main>
+
+      </div>
     </div>
   );
 }

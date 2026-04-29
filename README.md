@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RBLX Earnings Dashboard
+
+Purpose-built Next.js dashboard for monitoring Roblox Corporation (RBLX) before, during, and after earnings.
+
+## Features
+
+- **Earnings Setup Score (0-100)**: Weighted multi-factor scoring engine covering 9 components
+- **Key Metrics Table**: 30+ metrics across growth, users, engagement, monetisation, profitability, creator economy, platform expansion, safety, and sentiment
+- **Scenario Engine**: Enter actual earnings results → get beat/meet/miss + updated score
+- **Earnings Preview Checklist**: Must-have, bullish surprises, and red flags
+- **Charts**: 12 trend charts (revenue, bookings, DAUs, hours, ABPDAU, payers, EBITDA, FCF, DevEx, share price, score)
+- **Catalyst Timeline**: Upcoming and recent catalysts with impact and direction
+- **Red Flag Radar**: 12 risk categories with severity × trend × evidence × mitigants
+- **Insider Sales Monitor**: With pressure score and 10b5-1 analysis
+- **Admin Panel**: Manual update UI at `/admin` for post-earnings data updates
+
+## Tech Stack
+
+- Next.js 15 + React 19
+- TypeScript
+- Tailwind CSS
+- Custom shadcn/ui-style components (no CLI required)
+- Recharts
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+cd roblox-earnings-dashboard
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── page.tsx          # Main dashboard
+│   ├── admin/page.tsx    # Manual update panel
+│   └── globals.css        # Global styles
+├── components/
+│   ├── ui/               # Base UI components (Card, Badge, Progress, Table)
+│   └── sections/         # Dashboard sections
+│       ├── HeaderPanel.tsx
+│       ├── EarningsSetupScoreCard.tsx
+│       ├── KeyMetricsTable.tsx
+│       ├── EarningsPreviewChecklist.tsx
+│       ├── ScenarioEngine.tsx
+│       ├── ChartsSection.tsx
+│       ├── CatalystTimeline.tsx
+│       ├── RedFlagRadar.tsx
+│       └── InsiderSalesMonitor.tsx
+├── data/
+│   └── mockData.ts       # All data lives here — update this file
+├── lib/
+│   ├── utils.ts          # Formatting, color helpers
+│   └── scoring.ts        # Scoring engine + scenario analysis
+└── types/
+    └── index.ts          # TypeScript interfaces
+```
 
-## Learn More
+## How to Update Data After Earnings
 
-To learn more about Next.js, take a look at the following resources:
+### Option 1: Edit `src/data/mockData.ts`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All data lives in `mockData.ts`. After earnings:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Update `companyProfile.currentPrice` and `marketCap`
+2. Update `preEarningsScore` component scores (or let the scoring engine recalculate)
+3. Update `keyMetrics` with actual values
+4. Add the new quarter to `earningsEvents`
+5. Update `chartData` with the new quarter's data point
+6. Add earnings call notes to `earningsCallNotes`
+7. Add any new catalysts/risks/insider sales
 
-## Deploy on Vercel
+### Option 2: Use the Admin Panel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Navigate to `/admin` to use the UI forms. Changes are client-side only — to persist connect to a backend or export the JSON.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Option 3: Replace with API calls
+
+Create a data service at `src/lib/dataService.ts` that returns the same TypeScript types. Swap imports in `page.tsx`. No component changes needed.
+
+## The Scoring Model
+
+The 0-100 Earnings Setup Score is calculated from 9 weighted components. Weights are configurable.
+
+| Component | Weight | What It Measures |
+|---|---|---|
+| Bookings Growth | 20% | YoY growth, beat vs consensus, vs guidance |
+| DAU Growth | 15% | YoY growth, 13+ growth, international growth |
+| Engagement | 15% | Hours growth, hours/DAU trend |
+| Monetisation | 15% | ABPDAU, payer growth, conversion trends |
+| Profitability | 15% | EBITDA margin, FCF, SBC as % of revenue |
+| Creator Economy | 5% | DevEx fees, creator payout trends, marketplace health |
+| Advertising | 5% | Ad revenue traction, brand partnerships, AI tools |
+| Safety / Trust | 5% | Safety incident trends, regulatory actions |
+| Price / Sentiment | 5% | Recent price action, analyst revisions, valuation |
+
+See `src/lib/scoring.ts` for the full algorithm. Each component score (0-100) is calculated from specific input parameters — not manually typed.
+
+## Disclaimer
+
+This dashboard is for informational and research purposes only. Not financial advice.
